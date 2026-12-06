@@ -59,6 +59,25 @@
             line-height: 1.7;
         }
 
+        .origin-credit {
+            max-width: 700px;
+            margin-top: 2rem;
+            padding: 1rem 1.2rem;
+            border-left: 4px solid #176f5b;
+            border-radius: 0 0.7rem 0.7rem 0;
+            background: #e8efe7;
+            color: #354740;
+            line-height: 1.6;
+        }
+
+        .origin-credit strong {
+            color: #172321;
+        }
+
+        .origin-credit a {
+            font-weight: 650;
+        }
+
         .demo-section {
             margin-block: 1.5rem 3.5rem;
         }
@@ -237,6 +256,15 @@
                 until the pointer settles, so a quick pass across the page does not trigger it.
                 No framework or runtime dependency required.
             </p>
+            <aside class="origin-credit" aria-label="Original project attribution">
+                <strong>Original hoverIntent by Brian Cherne.</strong>
+                This independent TypeScript rewrite by Rebecca Frances
+                (<a href="https://github.com/squidjam">@squidjam</a>) builds on the original
+                intent-aware interaction concept. Brian Cherne authored the original plugin,
+                not this rewrite.
+                <a href="https://github.com/briancherne/jquery-hoverIntent/blob/master/jquery.hoverIntent.js">View his original source</a>
+                · <a href="https://cherne.net/brian/resources/jquery.hoverIntent.html">Original project page</a>
+            </aside>
         </header>
 
         <section class="demo-section" aria-labelledby="direct-heading">
@@ -285,8 +313,10 @@
         </section>
 
         <footer>
-            A modern TypeScript implementation inspired by Brian Cherne's original work.
-            <a href="https://github.com/briancherne/jquery-hoverIntent/blob/master/jquery.hoverIntent.js">View the original source</a>.
+            Created by Rebecca Frances (<a href="https://github.com/squidjam">@squidjam</a>).
+            The original hoverIntent plugin was created by Brian Cherne; see his
+            <a href="https://github.com/briancherne/jquery-hoverIntent/blob/master/jquery.hoverIntent.js">original source</a>
+            and <a href="https://cherne.net/brian/resources/jquery.hoverIntent.html">project page</a>.
             Released under the <a href="./LICENSE">MIT license</a>.
         </footer>
     </main>

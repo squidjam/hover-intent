@@ -3,6 +3,20 @@
 A small, framework-agnostic TypeScript utility for intent-aware pointer
 interactions in modern browsers. It has no runtime dependencies.
 
+## Original project and credit
+
+**The original hoverIntent plugin was created by Brian Cherne.** This project
+recognizes and credits his authorship of the original work:
+
+- [Original hoverIntent source on GitHub](https://github.com/briancherne/jquery-hoverIntent/blob/master/jquery.hoverIntent.js)
+- [Brian Cherne's original hoverIntent project page](https://cherne.net/brian/resources/jquery.hoverIntent.html)
+
+`squiddy-hover-intent` is a new, independent TypeScript implementation by
+Rebecca Frances (`squidjam`), inspired by the original's intent-aware behavior.
+Brian Cherne is the author of the original plugin; he is not represented as an
+author or maintainer of this TypeScript rewrite. This package has no jQuery
+dependency.
+
 ## Install
 
 ```sh
@@ -69,11 +83,7 @@ The interactive demo lives in [`docs/`](./docs/). The
 to `main`. In repository settings, enable GitHub Pages with **GitHub Actions**
 as the build and deployment source.
 
-## Attribution and license
+## License
 
-This clean TypeScript implementation preserves the behavior and licensing
-attribution of the original version by Brian Cherne. The original source is
-available in the [upstream repository](https://github.com/briancherne/jquery-hoverIntent/blob/master/jquery.hoverIntent.js)
-and on [Brian Cherne's project page](https://cherne.net/brian/resources/jquery.hoverIntent.html).
-The original and this implementation are distributed under the MIT license;
-see [LICENSE](./LICENSE).
+This project is released under the MIT license. The license retains Brian
+Cherne's original copyright notice; see [LICENSE](./LICENSE).
