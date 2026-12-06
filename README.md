@@ -66,7 +66,7 @@ must be usable without hover.
 
 The interactive demo lives in [`docs/`](./docs/). The
 [Pages workflow](./.github/workflows/pages.yml) builds and deploys it on pushes
-to `master`. In repository settings, enable GitHub Pages with **GitHub Actions**
+to `main`. In repository settings, enable GitHub Pages with **GitHub Actions**
 as the build and deployment source.
 
 ## Attribution and license

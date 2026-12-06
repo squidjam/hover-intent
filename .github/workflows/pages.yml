@@ -3,7 +3,7 @@ name: Deploy demo page
 on:
   push:
     branches:
-      - master
+      - main
   workflow_dispatch:
 
 permissions:
