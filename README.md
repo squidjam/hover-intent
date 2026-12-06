@@ -1,4 +1,4 @@
-# squiddy-hover-intent
+# hover-intent
 
 A small, framework-agnostic TypeScript utility for intent-aware pointer
 interactions in modern browsers. It has no runtime dependencies.
@@ -78,9 +78,8 @@ must be usable without hover.
 
 ## Demo page
 
-Try the [live demo](https://squidjam.github.io/squiddy-hover-intent/).
+Try the [live demo](https://squidjam.github.io/hover-intent/).
 
 ## License
 
-This project is released under the MIT license. The license retains Brian
-Cherne's original copyright notice; see [LICENSE](./LICENSE).
+This project is released under the MIT license, see [LICENSE](./LICENSE).
