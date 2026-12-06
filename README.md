@@ -78,12 +78,7 @@ must be usable without hover.
 
 ## Demo page
 
-The interactive demo lives in [`docs/`](./docs/). The
-[Pages workflow](./.github/workflows/pages.yml) builds and deploys it on pushes
-to `main`. In repository settings, enable GitHub Pages with **GitHub Actions**
-as the build and deployment source. The build also refreshes the browser-ready
-module in `docs/dist/` for branch-based Pages publishing from the `/docs`
-folder.
+Try the [live demo](https://squidjam.github.io/squiddy-hover-intent/).
 
 ## License
 
