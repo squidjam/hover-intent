@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Try Squiddy Hover Intent, a framework-agnostic pointer intent utility.">
+    <title>Squiddy Hover Intent — Live demo</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: #172321;
+            background: #f5f7f2;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        a {
+            color: #176f5b;
+        }
+
+        .page {
+            width: min(100% - 2rem, 940px);
+            margin-inline: auto;
+        }
+
+        .hero {
+            padding-block: clamp(3rem, 9vw, 7rem) 3rem;
+        }
+
+        .eyebrow {
+            color: #176f5b;
+            font-size: 0.8rem;
+            font-weight: 750;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 720px;
+            margin: 0.7rem 0 1rem;
+            font-size: clamp(2.6rem, 8vw, 5rem);
+            letter-spacing: -0.065em;
+            line-height: 0.98;
+        }
+
+        .intro {
+            max-width: 620px;
+            color: #52615b;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .demo-section {
+            margin-block: 1.5rem 3.5rem;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-number {
+            color: #176f5b;
+            font-size: 0.85rem;
+            font-weight: 750;
+        }
+
+        h2 {
+            margin: 0;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            letter-spacing: -0.035em;
+        }
+
+        .hint {
+            color: #61706a;
+            line-height: 1.6;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .intent-card {
+            min-height: 200px;
+            padding: 1.4rem;
+            border: 1px solid #dce5dc;
+            border-radius: 1rem;
+            background: #fff;
+            box-shadow: 0 8px 24px rgb(23 35 33 / 4%);
+            transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+        }
+
+        .intent-card.is-intent,
+        .intent-card:focus-visible {
+            transform: translateY(-4px);
+            border-color: #3b9c7d;
+            box-shadow: 0 16px 35px rgb(23 111 91 / 14%);
+        }
+
+        .intent-card:focus-visible,
+        .menu-item:focus-visible,
+        .add-item:focus-visible {
+            outline: 3px solid #e6a93d;
+            outline-offset: 3px;
+        }
+
+        .card-index {
+            color: #779087;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        h3 {
+            margin: 1.5rem 0 0.4rem;
+            font-size: 1.25rem;
+        }
+
+        .card-copy {
+            margin: 0;
+            color: #61706a;
+            line-height: 1.5;
+        }
+
+        .card-detail {
+            max-height: 0;
+            overflow: hidden;
+            color: #176f5b;
+            font-weight: 650;
+            opacity: 0;
+            transition: max-height 180ms ease, opacity 180ms ease, margin 180ms ease;
+        }
+
+        .intent-card.is-intent .card-detail,
+        .intent-card:focus-visible .card-detail {
+            max-height: 3rem;
+            margin-top: 0.8rem;
+            opacity: 1;
+        }
+
+        .menu-panel {
+            padding: clamp(1rem, 4vw, 2rem);
+            border-radius: 1rem;
+            background: #e8efe7;
+        }
+
+        .menu-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-block: 1.25rem;
+        }
+
+        .menu-item,
+        .add-item {
+            min-height: 44px;
+            padding: 0.65rem 1rem;
+            border: 1px solid #c6d5ca;
+            border-radius: 999px;
+            color: #21342e;
+            background: #fff;
+            font: inherit;
+        }
+
+        .menu-item {
+            cursor: default;
+            transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+        }
+
+        .menu-item.is-intent {
+            border-color: #176f5b;
+            color: #fff;
+            background: #176f5b;
+        }
+
+        .add-item {
+            border-color: #176f5b;
+            color: #176f5b;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .menu-status {
+            min-height: 1.5em;
+            margin-bottom: 0;
+            color: #52615b;
+        }
+
+        footer {
+            padding-block: 1.5rem 3rem;
+            border-top: 1px solid #dce5dc;
+            color: #61706a;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 650px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .intent-card {
+                min-height: 170px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <script type="module" src="./demo.js"></script>
+</head>
+<body>
+    <main class="page">
+        <header class="hero">
+            <div class="eyebrow">Squiddy · Hover Intent</div>
+            <h1>Make hover feel intentional.</h1>
+            <p class="intro">
+                Move your pointer slowly over a card to reveal its detail. The interaction waits
+                until the pointer settles, so a quick pass across the page does not trigger it.
+                No framework or runtime dependency required.
+            </p>
+        </header>
+
+        <section class="demo-section" aria-labelledby="direct-heading">
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <h2 id="direct-heading">Direct interaction</h2>
+            </div>
+            <p class="hint">Move across the cards quickly, then pause on one. Keyboard users can focus a card.</p>
+            <div class="cards">
+                <article class="intent-card" data-intent-card tabindex="0">
+                    <span class="card-index">POINTER INTENT</span>
+                    <h3>Pause</h3>
+                    <p class="card-copy">Hover is not always intent.</p>
+                    <div class="card-detail">This one waited for you.</div>
+                </article>
+                <article class="intent-card" data-intent-card tabindex="0">
+                    <span class="card-index">LESS ACCIDENTAL UI</span>
+                    <h3>Explore</h3>
+                    <p class="card-copy">Fast movement stays quiet.</p>
+                    <div class="card-detail">Only a deliberate pause reveals this.</div>
+                </article>
+                <article class="intent-card" data-intent-card tabindex="0">
+                    <span class="card-index">CONFIGURABLE</span>
+                    <h3>Respond</h3>
+                    <p class="card-copy">Tune the delay to your interface.</p>
+                    <div class="card-detail">Sensitivity and timing are yours.</div>
+                </article>
+            </div>
+        </section>
+
+        <section class="demo-section" aria-labelledby="delegated-heading">
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <h2 id="delegated-heading">Delegated interaction</h2>
+            </div>
+            <p class="hint">The parent handles each item—including items added after setup.</p>
+            <div class="menu-panel">
+                <div class="menu-items" data-delegated-menu role="group" aria-label="Example menu">
+                    <button class="menu-item" data-menu-item type="button">Overview</button>
+                    <button class="menu-item" data-menu-item type="button">Projects</button>
+                    <button class="menu-item" data-menu-item type="button">Settings</button>
+                </div>
+                <button class="add-item" data-add-item type="button">Add an item</button>
+                <p class="menu-status" data-menu-status aria-live="polite">Pause over a menu item to activate it.</p>
+            </div>
+        </section>
+
+        <footer>
+            A modern TypeScript implementation inspired by Brian Cherne's original work.
+            <a href="https://github.com/briancherne/jquery-hoverIntent/blob/master/jquery.hoverIntent.js">View the original source</a>.
+            Released under the <a href="./LICENSE">MIT license</a>.
+        </footer>
+    </main>
+</body>
+</html>
